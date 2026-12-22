@@ -1,0 +1,63 @@
+// The website's text styles, as mixins. A text style is a bundle — family,
+// size, weight, line height, color — which one CSS variable can't carry, so a
+// page module applies it with `@include`:
+//
+//   @use "~/styles/type"
+//   .section h2
+//     @include type.section-heading
+//
+// Every value is a `--pz-` token (set in `_paleozoic.sass`), so restyling
+// still happens at the token layer. Mixins only: this file emits no CSS of its
+// own, so any number of modules can use it.
+//
+// Taken from the Macrostrat website (`src/styles/_type.sass`).
+
+// Running text: the prose font at prose size and body line height.
+@mixin prose
+  font-family: var(--pz-prose-font)
+  font-size: var(--pz-prose-font-size)
+  line-height: var(--pz-body-line-height)
+  color: var(--pz-text-color)
+
+// Code inside running text.
+@mixin code
+  font-family: var(--pz-font-mono)
+  font-size: 0.9em
+  background-color: var(--pz-code-background-color)
+  border-radius: var(--pz-radius-sm)
+  padding: 0.1em 0.3em
+
+// A section of a page: "Dictionaries", "What's new". In the heading
+// font and color.
+@mixin section-heading
+  font-family: var(--pz-heading-font)
+  color: var(--pz-heading-color)
+
+// A part of a section: a docs `h3`, a column group under its project. The
+// heading font in the text color, so it sits below the section heading.
+@mixin subsection-heading
+  font-family: var(--pz-heading-font)
+  color: var(--pz-text-emphasized-color)
+
+// A small label: what a card links to, the name under a figure, a
+// sidebar block's heading. A hint, not a heading.
+@mixin label
+  font-size: var(--pz-font-size-xs)
+  font-weight: var(--pz-font-weight-semibold)
+  line-height: var(--pz-line-height-snug)
+  color: var(--pz-text-subtle-color)
+
+// Text that supports what is next to it: a card's description, a date, a
+// count. `--pz-text-subtle-color` is for supporting text; the fainter
+// `--pz-secondary-color` is for things deliberately set back, like a name no
+// unit carries.
+@mixin supporting
+  font-size: var(--pz-font-size-sm)
+  color: var(--pz-text-subtle-color)
+
+// The keyboard focus ring, for controls Blueprint doesn't draw one on.
+@mixin focus-ring
+  &:focus-visible
+    outline: 2px solid var(--pz-focus-ring-color)
+    outline-offset: 2px
+

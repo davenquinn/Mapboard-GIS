@@ -1,0 +1,80 @@
+@use "~/styles/type"
+
+.footer
+  container-type: inline-size
+  padding-top: 3em
+  border-top: 1px solid var(--pz-panel-rule-color)
+  color: var(--pz-text-subtle-color)
+
+  // Outranks the dark theme's link color
+  a:any-link
+    color: inherit
+    &:hover
+      color: var(--pz-link-color)
+
+.footer-inner
+  display: flex
+  align-items: start
+  justify-content: space-between
+  gap: 2rem
+
+.homepage-link
+  display: flex
+  align-items: center
+  gap: 0.75em
+  &:hover
+    text-decoration: none
+    .footer-logo
+      filter: none
+      opacity: 1
+
+.footer-logo
+  width: 40px
+  aspect-ratio: 1
+  filter: grayscale(100%)
+  opacity: 0.6
+  transition: filter 0.18s ease, opacity 0.18s ease
+
+.site-name
+  font-family: var(--pz-heading-font)
+  font-size: var(--pz-font-size-xl)
+
+.footer-nav
+  display: flex
+  flex: 0 1 32rem
+  flex-wrap: wrap
+  gap: 1.5rem 2rem
+
+.link-list
+  flex: 1 1 8rem
+
+  ul
+    list-style: none
+    margin: 0
+    padding: 0
+  li
+    margin: 0.4em 0
+
+.link-list-title
+  @include type.label
+  margin: 0 0 0.6em
+
+.colophon
+  display: flex
+  flex-wrap: wrap
+  align-items: baseline
+  justify-content: space-between
+  gap: 0.5rem 2rem
+  margin-top: 2.5rem
+  font-size: var(--pz-font-size-sm)
+
+  p
+    margin: 0
+    font-family: var(--pz-body-font)
+
+@container (max-width: 40rem)
+  .footer-inner
+    flex-direction: column
+  .footer-nav
+    flex: none
+    width: 100%

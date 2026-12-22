@@ -1,0 +1,15 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "installCommand": "yarn install --immutable",
+  "buildCommand": "yarn build",
+  "outputDirectory": "dist/client",
+  "trailingSlash": false,
+  "redirects": [
+    {
+      "source": "/about/changelog",
+      "destination": "/docs/ios/releases",
+      "permanent": true
+    }
+  ]
+}

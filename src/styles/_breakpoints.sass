@@ -1,0 +1,16 @@
+// Width breakpoints, shared with the Macrostrat website. A media query can't
+// read a CSS variable, so these can't be `--pz-` tokens.
+
+// A phone held upright, and anything as cramped.
+$phone: 640px
+
+// Below this, a page has no room for a sidebar beside its content.
+$tablet: 1000px
+
+@mixin phone
+  @media screen and (max-width: $phone)
+    @content
+
+@mixin tablet
+  @media screen and (max-width: $tablet)
+    @content

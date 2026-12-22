@@ -1,0 +1,68 @@
+// Mapboard's values for the Paleozoic tokens. `@macrostrat/style-system`
+// defines every `--pz-` token; a downstream brand restates the ones it changes
+// under `:root` and `.bp6-dark`, and nothing else. Type, layout and surfaces
+// follow the Macrostrat website, so that the two read as siblings; the colors
+// come from Mapboard's icon.
+//
+// A token derived through `var()` is substituted where it is declared, so the
+// derived ones are restated under `.bp6-dark`.
+
+@use "@blueprintjs/core/lib/scss/variables" as pt
+
+:root
+  // --- Type: as on the Macrostrat website ---
+  --pz-body-font-size: 0.875rem
+  --pz-prose-font-size: 1rem
+  // In em, so that a size is relative to the text around it
+  --pz-font-size-xs: 0.75em
+  --pz-font-size-sm: 0.85em
+  --pz-font-size-md: 1em
+  --pz-font-size-lg: 1.2em
+  --pz-font-size-xl: 1.5em
+  --pz-font-size-2xl: 2em
+  --pz-font-size-3xl: 2.5em
+
+  // --- Layout ---
+  --pz-content-width: 970px
+
+  // --- Surfaces ---
+  --pz-floating-background-color: var(--pz-white)
+  --pz-panel-secondary-background-color: color-mix(in srgb, var(--pz-black) 4%, transparent)
+
+  // --- Brand ---
+  //
+  // The icon's three colors, in the roles Macrostrat's logo colors play:
+  //   the near ridge, blue    links
+  //   the sun, magenta        headings
+  //   the far ridge, purple   emphasis: buttons, card outlines, rules
+  --mapboard-ridge-700: #1f6480
+  --mapboard-ridge-800: #15485d
+  --mapboard-ridge-400: #6fb7d2
+  --mapboard-ridge-200: #b4dcea
+  --mapboard-sun-600: #8f2a9e
+  --mapboard-sun-300: #d98be5
+  --mapboard-dusk-600: #544679
+  --mapboard-dusk-500: #6f5f9c
+  --mapboard-dusk-200: #cbc1e4
+
+  --pz-link-color: var(--mapboard-ridge-700)
+  --pz-link-hover-color: var(--mapboard-ridge-800)
+  --pz-heading-color: var(--mapboard-sun-600)
+  --pz-accent-color: var(--mapboard-dusk-600)
+  --pz-accent-text-color: var(--mapboard-dusk-600)
+  --pz-button-primary-background: var(--mapboard-dusk-600)
+  --pz-button-primary-hover-background: var(--mapboard-dusk-500)
+  --pz-button-primary-text: var(--pz-white)
+
+.bp6-dark
+  --pz-background-color: var(--pz-black)
+  --pz-panel-background-color: #{pt.$dark-gray1}
+  --pz-floating-background-color: #{pt.$dark-gray3}
+  --pz-panel-secondary-background-color: color-mix(in srgb, var(--pz-black) 35%, transparent)
+
+  // On a dark surface the light end of each ramp is the legible one
+  --pz-link-color: var(--mapboard-ridge-400)
+  --pz-link-hover-color: var(--mapboard-ridge-200)
+  --pz-heading-color: var(--mapboard-sun-300)
+  --pz-accent-color: var(--mapboard-dusk-500)
+  --pz-accent-text-color: var(--mapboard-dusk-200)

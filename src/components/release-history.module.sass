@@ -1,0 +1,28 @@
+@use "~/styles/type"
+@use "~/styles/breakpoints"
+
+.release
+  display: grid
+  grid-template-columns: 9rem minmax(0, 1fr)
+  gap: var(--pz-space-1) var(--pz-space-4)
+  padding: var(--pz-space-3) 0
+
+  & + &
+    border-top: 1px solid var(--pz-border-muted-color)
+
+  @include breakpoints.phone
+    grid-template-columns: minmax(0, 1fr)
+
+  h3
+    margin: 0
+    font-size: var(--pz-font-size-lg)
+
+.release-date
+  @include type.supporting
+
+.release-summary
+  ul, p
+    margin: 0
+    font-family: var(--pz-body-font)
+  ul
+    padding-left: 1.2em

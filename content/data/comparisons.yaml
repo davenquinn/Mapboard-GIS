@@ -1,0 +1,125 @@
+# What each field app can do, for the table at /about/comparisons.
+#
+# `support` lists the apps with a capability: `true`, or `partial`. An app that
+# is left out doesn't have it. The columns are in the order of `apps`.
+
+apps:
+  - Mapboard GIS
+  - Touch GIS
+  - Strabo
+  - FieldMove
+  - Rockd
+  - GMDE Lite
+
+groups:
+  - name: Map basics
+    capabilities:
+      - name: Cache basemaps
+        support:
+          Mapboard GIS: true
+          Touch GIS: true
+          Strabo: true
+          FieldMove: true
+          Rockd: true
+      - name: MBTiles basemaps
+        support:
+          Mapboard GIS: true
+          Touch GIS: true
+          Strabo: true
+          FieldMove: true
+          GMDE Lite: true
+  - name: Map editing
+    capabilities:
+      - name: Draw lines and polygons
+        support:
+          Mapboard GIS: true
+          Touch GIS: true
+          Strabo: true
+          FieldMove: true
+          GMDE Lite: true
+      - name: Feature snapping
+        support:
+          Mapboard GIS: true
+          GMDE Lite: partial
+      - name: Point-based GIS editing
+        support:
+          Touch GIS: true
+          GMDE Lite: partial
+      - name: Natural spatial editing
+        support:
+          Mapboard GIS: true
+      - name: Topological editing
+        support:
+          Mapboard GIS: true
+  - name: Interoperability
+    capabilities:
+      - name: GIS-native file format
+        support:
+          Mapboard GIS: true
+      - name: Export to GIS
+        support:
+          Mapboard GIS: true
+          Touch GIS: true
+          Strabo: true
+          FieldMove: true
+          Rockd: true
+          GMDE Lite: true
+      - name: Desktop GIS connectivity
+        support:
+          Mapboard GIS: true
+  - name: Data collection
+    capabilities:
+      - name: Outcrop photos
+        support:
+          Touch GIS: true
+          Strabo: true
+          FieldMove: true
+          Rockd: true
+          GMDE Lite: true
+      - name: Point observations
+        support:
+          Touch GIS: true
+          Strabo: true
+          FieldMove: true
+          Rockd: true
+          GMDE Lite: true
+      - name: Structural compass
+        support:
+          Touch GIS: true
+          Strabo: true
+          FieldMove: true
+          Rockd: true
+          GMDE Lite: true
+  - name: Data analysis
+    capabilities:
+      - name: Structural analysis
+        support:
+          Strabo: partial
+          FieldMove: partial
+          GMDE Lite: true
+  - name: Community
+    capabilities:
+      - name: Geological context
+        support:
+          Strabo: partial
+          Rockd: true
+      - name: Social features
+        support:
+          Rockd: true
+      - name: Cloud sync
+        support:
+          Strabo: true
+          Rockd: true
+  - name: Experience
+    capabilities:
+      - name: Recent updates
+        support:
+          Mapboard GIS: true
+          Touch GIS: true
+          Strabo: true
+          Rockd: true
+          GMDE Lite: true
+      - name: Native iOS application
+        support:
+          Mapboard GIS: true
+          Touch GIS: true

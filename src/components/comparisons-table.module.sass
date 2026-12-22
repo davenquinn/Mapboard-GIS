@@ -1,0 +1,35 @@
+@use "~/styles/type"
+
+// Seven columns are wider than a phone, so the table scrolls in its own box
+.table-container
+  overflow-x: auto
+
+.comparisons-table
+  width: 100%
+  border-collapse: collapse
+
+  th, td
+    padding: var(--pz-space-2)
+    text-align: center
+    border-bottom: 1px solid var(--pz-panel-rule-color)
+
+  th
+    font-weight: normal
+
+  .app
+    vertical-align: bottom
+    font-weight: var(--pz-font-weight-semibold)
+
+  .capability
+    text-align: left
+
+  .group th
+    @include type.section-heading
+    padding-top: var(--pz-space-4)
+    text-align: left
+
+.yes
+  color: var(--pz-intent-success)
+
+.partial
+  color: var(--pz-text-subtle-color)

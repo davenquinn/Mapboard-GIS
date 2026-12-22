@@ -1,0 +1,40 @@
+@use "@blueprintjs/core/lib/css/blueprint.css"
+@use "@macrostrat/style-system/src/main.sass"
+// Mapboard's values for the Paleozoic tokens
+@use "./paleozoic"
+
+// As specific as Blueprint's own `.bp6-dark a`, and later, so it wins
+a,
+.bp6-dark a
+  color: var(--pz-link-color)
+
+  &:hover
+    color: var(--pz-link-hover-color)
+
+// The one action a page is really offering
+.pz-important-button.bp6-button.bp6-button
+  background: var(--pz-button-primary-background)
+  color: var(--pz-button-primary-text)
+  box-shadow: none
+
+  &:hover
+    background: var(--pz-button-primary-hover-background)
+    color: var(--pz-button-primary-text)
+
+// `.bp6-dark` is restated because the library's legacy body rule sets its own
+// dark text color at that specificity
+body, body.bp6-dark
+  margin: 0
+  font-family: var(--pz-body-font)
+  font-size: var(--pz-body-font-size)
+  line-height: var(--pz-body-line-height)
+  color: var(--pz-text-color)
+  background-color: var(--pz-background-color)
+
+h1, h2, h3, h4, h5, h6
+  font-family: var(--pz-heading-font)
+  font-weight: normal
+
+// Headings that links lead to stop below the sticky header
+:target
+  scroll-margin-top: 4rem
