@@ -1,0 +1,97 @@
+// An article, and the subsidiary navigation beside it, held below the
+// header's sticky bar.
+
+@use "~/styles/type"
+@use "~/styles/breakpoints"
+@use "./prose"
+
+.prose
+  @include prose.document
+
+.layout
+  display: grid
+  grid-template-columns: minmax(0, 1fr)
+  gap: 3em
+  align-items: start
+
+  &.with-sidebar
+    grid-template-columns: minmax(0, 1fr) 200px
+    @include breakpoints.tablet
+      grid-template-columns: minmax(0, 1fr)
+
+.article-column
+  min-width: 0
+
+.sidebar
+  --header-height: 3rem
+  position: sticky
+  top: calc(var(--header-height) + 1em)
+  max-height: calc(100vh - var(--header-height) - 2em)
+  overflow-y: auto
+  font-size: var(--pz-font-size-sm)
+  line-height: var(--pz-line-height-snug)
+  color: var(--pz-text-subtle-color)
+
+  // Below the article there is no use for its table of contents
+  @include breakpoints.tablet
+    position: static
+    max-height: none
+    .toc
+      display: none
+
+  ul
+    list-style: none
+    margin: 0
+    padding: 0
+  li
+    margin: 0.35em 0
+  li a
+    display: block
+    text-decoration: none
+    color: inherit
+    &:hover, &:global(.is-active)
+      color: var(--pz-link-color)
+
+.sidebar-block
+  margin-bottom: 1.5em
+
+.sidebar-heading
+  @include type.label
+  margin: 0 0 0.6em
+
+.section-links a
+  font-weight: var(--pz-font-weight-semibold)
+
+.depth-3
+  padding-left: 1em
+
+.page-turner
+  display: flex
+  justify-content: space-between
+  gap: var(--pz-space-3)
+  margin-top: var(--pz-space-6)
+
+a.page-turner-link:any-link
+  display: flex
+  flex-direction: column
+  flex: 0 1 50%
+  padding: var(--pz-space-2) var(--pz-space-3)
+  border: 1px solid var(--pz-border-muted-color)
+  border-radius: var(--pz-radius-md)
+  background-color: var(--pz-panel-background-color)
+  color: var(--pz-link-color)
+  @include type.focus-ring
+
+  &:hover
+    text-decoration: none
+    border-color: var(--pz-accent-color)
+
+  &.next
+    margin-left: auto
+    text-align: right
+
+.page-turner-label
+  @include type.label
+
+.page-turner-title
+  font-size: var(--pz-font-size-lg)

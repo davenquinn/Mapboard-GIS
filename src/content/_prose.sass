@@ -1,0 +1,141 @@
+// Styles for rendered markdown. Element rules sit inside `:where()`, which
+// carries no specificity, so a component placed among the prose keeps its own
+// styling. Lists are matched only when they have no class, as markdown emits
+// them. The class names are the text toolchain's, so they are global.
+
+@use "~/styles/type"
+@use "~/styles/breakpoints"
+
+@mixin document
+  @include type.prose
+  overflow-wrap: break-word
+
+  > :where(:first-child)
+    margin-top: 0
+
+  :where(h2)
+    @include type.section-heading
+    clear: both
+    font-size: var(--pz-font-size-xl)
+    line-height: var(--pz-line-height-tight)
+    margin: 1.75em 0 0.6em
+    padding-bottom: 0.2em
+    border-bottom: 1px solid var(--pz-panel-rule-color)
+
+  :where(h3)
+    @include type.subsection-heading
+    font-size: var(--pz-font-size-lg)
+    margin: 1.5em 0 0.4em
+
+  :where(p)
+    margin: 0 0 var(--pz-paragraph-spacing)
+
+  :where(ul:not([class]), ol:not([class]))
+    margin: 0 0 var(--pz-paragraph-spacing)
+    padding-left: var(--pz-space-5)
+
+    :where(ul, ol)
+      margin: var(--pz-list-item-spacing) 0 0
+
+  :where(ul:not([class]), ol:not([class])) > :where(li + li)
+    margin-top: var(--pz-list-item-spacing)
+
+  :where(code)
+    @include type.code
+
+  :where(pre)
+    margin: 0 0 var(--pz-paragraph-spacing)
+    padding: var(--pz-space-3)
+    overflow-x: auto
+    border-radius: var(--pz-radius-md)
+    background: var(--pz-code-background-color)
+    font-size: var(--pz-font-size-sm)
+    line-height: var(--pz-line-height-snug)
+
+    :where(code)
+      padding: 0
+      background: none
+      font-size: inherit
+
+  @include figures
+  @include callouts
+  @include footnotes
+
+// Screenshots and videos. A width comes from the page, in pixels.
+@mixin figures
+  // Without specificity, so that a gallery can lay its figures out itself
+  :where(:global(.figure))
+    max-width: 100%
+    margin: var(--pz-space-4) auto
+
+  :global(.figure)
+    img, video
+      display: block
+      width: 100%
+      box-sizing: border-box
+      border: 1px solid var(--pz-border-muted-color)
+      border-radius: var(--pz-radius-md)
+      background-color: var(--pz-panel-secondary-background-color)
+
+  :global(.figure.plain)
+    img, video
+      border: none
+      background: none
+
+  // Beside the text, where there is room for both
+  @media screen and (min-width: breakpoints.$phone)
+    :global(.figure.right), :global(.figure.left)
+      clear: both
+      max-width: 45%
+      margin-top: 0.3em
+
+    :global(.figure.right)
+      float: right
+      margin-left: var(--pz-space-4)
+
+    :global(.figure.left)
+      float: left
+      margin-right: var(--pz-space-4)
+
+  figcaption
+    @include type.supporting
+    font-family: var(--pz-body-font)
+    line-height: var(--pz-line-height-snug)
+    margin-top: 0.5em
+
+@mixin callouts
+  :global(.callout)
+    // Beside a floating figure, rather than behind it
+    display: flow-root
+    margin: var(--pz-space-3) 0
+    padding: var(--pz-space-2) var(--pz-space-3)
+    border-left: 3px solid var(--callout-color, var(--pz-accent-color))
+    border-radius: var(--pz-radius-sm)
+    background: color-mix(in srgb, var(--callout-color, var(--pz-accent-color)) 8%, var(--pz-panel-background-color))
+
+    > :last-child
+      margin-bottom: 0
+
+    &[data-callout="warning"], &[data-callout="caution"]
+      --callout-color: var(--pz-intent-warning)
+
+  :global(.callout-title)
+    font-family: var(--pz-body-font)
+    font-weight: var(--pz-font-weight-semibold)
+    margin: 0 0 var(--pz-space-1)
+
+@mixin footnotes
+  :global(.footnotes)
+    clear: both
+    margin-top: var(--pz-space-5)
+    padding-top: var(--pz-space-3)
+    border-top: 1px solid var(--pz-panel-rule-color)
+    font-size: var(--pz-font-size-sm)
+
+  // "Footnotes": a heading for screen readers
+  :global(.sr-only)
+    position: absolute
+    width: 1px
+    height: 1px
+    overflow: hidden
+    clip-path: inset(50%)

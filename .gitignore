@@ -1,8 +1,9 @@
 dist
 node_modules
-.parcel-cache
-.nextpublic
-.nextdev-media
 dev-media
-.next
 .env.local
+.vercel
+
+# Yarn 4: only the pinned release is tracked
+.yarn/*
+!.yarn/releases

@@ -1,0 +1,68 @@
+@use "~/styles/breakpoints"
+
+.page
+  display: flex
+  flex-direction: column
+  min-height: 100vh
+  box-sizing: border-box
+  padding: 3em 0
+  @include breakpoints.phone
+    padding-top: 1em
+
+// Element-qualified, to outrank the library's defaults on the same element.
+// Matches the Macrostrat website's header.
+header.page-header
+  --page-header-padding-x: 0px
+  --page-header-logo-size: 1.5rem
+  --page-header-crumb-font-size: var(--pz-font-size-lg)
+  --page-header-title-spacing: var(--pz-space-4)
+
+  ol, li
+    align-items: baseline
+
+  li::after,
+  :global(.bp6-breadcrumbs-collapsed)
+    align-self: center
+
+  @include breakpoints.tablet
+    --page-header-padding-x: 1em
+
+.page-inner
+  width: 100%
+  max-width: var(--pz-content-width)
+  box-sizing: border-box
+  margin: 0 auto
+  display: flex
+  flex-direction: column
+  flex-grow: 1
+  @include breakpoints.tablet
+    padding: 0 1em
+
+.main
+  flex-grow: 1
+  margin-bottom: 4em
+
+.masthead
+  display: flex
+  align-items: center
+  flex-wrap: wrap
+  gap: var(--pz-space-2) var(--pz-space-4)
+  margin-bottom: var(--pz-space-5)
+
+.masthead-icon
+  width: clamp(56px, 12vw, 96px)
+  aspect-ratio: 1
+
+.masthead-title
+  margin: 0
+  font-size: clamp(2rem, 6vw, 3.25rem)
+  line-height: 1.1
+  color: var(--pz-text-emphasized-color)
+
+.masthead-suffix
+  color: var(--pz-secondary-color)
+
+.masthead-actions
+  display: flex
+  align-items: center
+  margin-left: auto

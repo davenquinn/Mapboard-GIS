@@ -1,0 +1,28 @@
+@use "~/styles/type"
+
+// `:any-link` outranks the dark theme's link color
+a.link-card:any-link
+  display: block
+  padding: var(--pz-space-3) var(--pz-space-4)
+  border: 1px solid var(--pz-border-muted-color)
+  border-radius: var(--pz-radius-lg)
+  background-color: var(--pz-panel-background-color)
+  box-shadow: var(--pz-shadow-md)
+  color: var(--pz-text-subtle-color)
+  transition: box-shadow 0.18s ease, transform 0.18s ease, border-color 0.18s ease
+
+  &:hover
+    text-decoration: none
+    box-shadow: var(--pz-shadow-lg)
+    border-color: var(--pz-accent-color)
+    transform: translateY(-2px)
+
+  &:active
+    transform: none
+
+  @include type.focus-ring
+
+.card-title
+  margin: 0
+  font-size: var(--pz-font-size-lg)
+  color: var(--pz-link-color)

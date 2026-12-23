@@ -1,22 +1,21 @@
-import parser from "markdown-yaml-metadata-parser";
-
+import matter from "gray-matter";
 import { compareVersions } from "compare-versions";
 import { readFileSync, writeFileSync } from "fs";
-import glob from "glob";
+import { globSync } from "glob";
 
 // Read all files in version directory
-let versions = glob.sync("iOS-releases/version-*.md");
+let versions = globSync("iOS-releases/version-*.md");
 
 // Parse each file
 let parsedVersions = versions.map((version) => {
   const file = readFileSync(version, "utf8");
-  let obj = parser(file);
+  const { data, content } = matter(file);
   // Camelize metadata keys
   let metadata = {};
-  for (const key in obj.metadata) {
-    metadata[camelize(key)] = obj.metadata[key];
+  for (const key in data) {
+    metadata[camelize(key)] = data[key];
   }
-  return { ...obj, metadata };
+  return { content, metadata };
 });
 
 parsedVersions.sort((a, b) => {

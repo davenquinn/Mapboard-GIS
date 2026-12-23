@@ -1,0 +1,67 @@
+@use "~/styles/type"
+@use "~/styles/breakpoints"
+
+// A component among the prose. It is interface, not running text, so it takes
+// the body font and size.
+.slot
+  margin: var(--pz-space-3) 0 var(--pz-space-4)
+  font-family: var(--pz-body-font)
+  font-size: var(--pz-body-font-size)
+
+.card-grid
+  display: grid
+  grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr))
+  gap: var(--pz-space-3)
+  margin: var(--pz-space-3) 0 var(--pz-space-4)
+  font-family: var(--pz-body-font)
+
+  > :only-child
+    justify-self: start
+    min-width: min(220px, 100%)
+
+.card-description
+  @include type.supporting
+  font-family: var(--pz-body-font)
+  margin: 0.3em 0 0
+
+.gallery
+  display: grid
+  grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr))
+  gap: var(--pz-space-4)
+  align-items: start
+  margin: var(--pz-space-4) 0
+
+  > figure
+    margin: 0
+
+.feature
+  display: grid
+  grid-template-columns: minmax(0, 1fr)
+  gap: var(--pz-space-4) var(--pz-space-6)
+  align-items: center
+  margin: var(--pz-space-6) 0
+
+  > figure
+    margin: 0
+
+.feature.with-figure
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr)
+  @include breakpoints.phone
+    grid-template-columns: minmax(0, 1fr)
+
+.feature-text > p:last-child
+  margin-bottom: 0
+
+.feature .feature-title
+  font-size: var(--pz-font-size-xl)
+  line-height: var(--pz-line-height-tight)
+  margin: 0 0 0.4em
+
+// "New in v3.3.0"
+a.new-feature
+  display: inline-block
+  padding: 0.1em 0.6em
+  border-radius: var(--pz-radius-sm)
+  background-color: var(--pz-selected-background-color)
+  font-family: var(--pz-body-font)
+  font-size: var(--pz-font-size-sm)

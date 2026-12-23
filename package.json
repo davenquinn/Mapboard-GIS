@@ -1,62 +1,65 @@
 {
-  "name": "mapboard-gis-docs",
-  "version": "4.0.0",
-  "description": "Documentation for the Mapboard GIS project",
-  "main": "pages/index.mdx",
+  "name": "@mapboard/docs",
+  "version": "5.0.0",
   "private": true,
+  "description": "The Mapboard GIS website and documentation",
+  "type": "module",
   "repository": {
     "type": "git",
     "url": "https://github.com/davenquinn/Mapboard-GIS.git"
   },
-  "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1",
-    "dev": "next dev",
-    "build": "scripts/vercel-deploy",
-    "prepare:changelog": "node scripts/parse-version-history.mjs"
-  },
   "author": "Daven Quinn",
   "license": "ISC",
-  "devDependencies": {
-    "@types/node": "^14.14.34",
-    "compare-versions": "^6.0.0-rc.1",
-    "markdown-yaml-metadata-parser": "^3.0.0",
-    "prettier": "^2.8.1",
-    "stylus": "^0.59.0",
-    "stylus-loader": "^7.1.0",
-    "ts-node": "^10.9.1",
-    "typescript": "^4.2.3"
+  "scripts": {
+    "dev": "vike dev",
+    "build": "vike build",
+    "preview": "vike build && vike preview",
+    "check": "tsc --noEmit && node scripts/check-site.mjs",
+    "format": "prettier --write .",
+    "prepare:changelog": "node scripts/parse-version-history.mjs"
   },
+  "workspaces": [
+    "packages/*"
+  ],
   "dependencies": {
-    "@macrostrat/hyper": "^2",
-    "@macrostrat/revision-info-webpack": "^1.0.0",
-    "@macrostrat/ui-components": "^1",
-    "@mdx-js/react": "^2.2.1",
-    "@microflash/remark-figure-caption": "^1.0.0",
-    "@next/mdx": "^13.1.1",
-    "@types/gtag.js": "^0.0.4",
-    "hastscript": "^7.1.0",
-    "hypher": "^0.2.5",
+    "@blueprintjs/core": "^6.14.0",
+    "@blueprintjs/icons": "^6.13.0",
+    "@macrostrat/hyper": "^3.1.1",
+    "@macrostrat/style-system": "^1.0.1",
+    "@macrostrat/ui-components": "^5.5.1",
+    "@macrostrat/vike-navigation": "^0.1.0",
+    "@mapboard/text-toolchain": "workspace:*",
+    "classnames": "^2.5.1",
+    "compare-versions": "^6.1.1",
     "new-github-issue-url": "^1.0.0",
-    "next": "^12.3",
-    "next-stylus": "^0.0.2",
-    "react": "^17.0.2",
-    "react-dom": "^17.0.2",
-    "react-icons": "^4.2.0",
-    "rehype-format": "^4.0.1",
-    "rehype-stringify": "^9.0.3",
-    "remark": "^14.0.2",
-    "remark-directive": "^2.0.1",
-    "remark-footnotes": "^4.0.1",
-    "remark-html": "^15.0.1",
-    "remark-hypher": "^0.0.1",
-    "remark-parse": "^10.0.1",
-    "remark-rehype": "^10.1.0",
-    "remark-slug": "^7.0.1",
-    "remark-textr": "^5.0.1",
-    "remark-toc": "^8.0.1",
-    "typographic-base": "^1.0.4",
-    "unified": "^10.1.2",
-    "unist-util-visit": "^4.1.1"
+    "react": "^19.2.8",
+    "react-dom": "^19.2.8",
+    "vike": "^0.4.268",
+    "vike-react": ">=0.6.29 <0.6.34",
+    "yaml": "^2.9.1"
   },
-  "prettier": {}
+  "devDependencies": {
+    "@macrostrat/revision-info-webpack": "^1.0.0",
+    "@macrostrat/vite-plugin-hyperstyles": "^2.0.2",
+    "@types/node": "^22.10.0",
+    "@types/react": "^19.2.10",
+    "@types/react-dom": "^19.2.3",
+    "@vitejs/plugin-react": "^6.1.2",
+    "glob": "^10.2.2",
+    "gray-matter": "^4.0.3",
+    "prettier": "^2.8.1",
+    "sass-embedded": "^1.79.1",
+    "typescript": "^5.9.3",
+    "vite": "^8.3.4"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "prettier": {
+    "proseWrap": "always"
+  },
+  "packageManager": "yarn@4.19.0",
+  "resolutions": {
+    "@types/react-dom": "^19.2.3"
+  }
 }
